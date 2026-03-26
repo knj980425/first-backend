@@ -7,7 +7,7 @@
  * 테스트: 브라우저에서 http://localhost:8080 접속
  */
 
-import express from 'express';
+import express from "express";
 
 // Express 앱 생성
 const app = express();
@@ -16,8 +16,8 @@ const PORT = 8080;
 // ─────────────────────────────────────────────
 // (1) 기본 라우트
 // ─────────────────────────────────────────────
-app.get('/', (req, res) => {
-  res.send('Hello Express!');
+app.get("/", (req, res) => {
+  res.send("Hello Express!");
 });
 
 // ─────────────────────────────────────────────
@@ -25,16 +25,16 @@ app.get('/', (req, res) => {
 // ─────────────────────────────────────────────
 // 라우트 = URL 경로 + HTTP 메서드
 
-app.get('/users', (req, res) => {
-  res.send('사용자 목록');
+app.get("/users", (req, res) => {
+  res.send("사용자 목록");
 });
 
-app.get('/products', (req, res) => {
-  res.send('상품 목록');
+app.get("/products", (req, res) => {
+  res.send("상품 목록");
 });
 
-app.get('/about', (req, res) => {
-  res.send('About 페이지');
+app.get("/about", (req, res) => {
+  res.send("About 페이지");
 });
 
 // ─────────────────────────────────────────────
@@ -42,10 +42,10 @@ app.get('/about', (req, res) => {
 // ─────────────────────────────────────────────
 // API 서버는 보통 JSON 형태로 응답합니다
 
-app.get('/api/users', (req, res) => {
+app.get("/api/users", (req, res) => {
   const users = [
-    { id: 1, name: 'Alice' },
-    { id: 2, name: 'Bob' },
+    { id: 1, name: "Alice" },
+    { id: 2, name: "Bob" },
   ];
 
   // res.json()은 자동으로 Content-Type: application/json 설정
@@ -71,20 +71,20 @@ app.get('/api/users', (req, res) => {
 // 5xx - 서버 오류
 //   500 Internal Server Error - 서버 오류
 
-app.get('/success', (req, res) => {
-  res.status(200).json({ message: 'Success' });
+app.get("/success", (req, res) => {
+  res.status(200).json({ message: "Success" });
 });
 
-app.get('/created', (req, res) => {
-  res.status(201).json({ message: 'Created' });
+app.get("/created", (req, res) => {
+  res.status(201).json({ message: "Created" });
 });
 
-app.get('/error', (req, res) => {
-  res.status(404).json({ message: 'Not Found' });
+app.get("/error", (req, res) => {
+  res.status(404).json({ message: "Not Found" });
 });
 
-app.get('/server-error', (req, res) => {
-  res.status(500).json({ message: 'Internal Server Error' });
+app.get("/server-error", (req, res) => {
+  res.status(500).json({ message: "Internal Server Error" });
 });
 
 // ─────────────────────────────────────────────
@@ -92,8 +92,8 @@ app.get('/server-error', (req, res) => {
 // ─────────────────────────────────────────────
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
-  console.log('');
-  console.log('테스트할 URL들:');
+  console.log("");
+  console.log("테스트할 URL들:");
   console.log(`  http://localhost:${PORT}/`);
   console.log(`  http://localhost:${PORT}/users`);
   console.log(`  http://localhost:${PORT}/products`);
